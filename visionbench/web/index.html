@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VisionBench · computer vision at your device's maximum</title>
+  <meta name="description" content="A Python computer-vision workbench that senses your hardware, runs the biggest detection model your device can handle, and measures every millisecond.">
+  <meta name="theme-color" content="#05080d">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="fallback-bg" aria-hidden="true"></div>
+  <div id="illus" class="illus" role="note"><i></i>Illustration · procedural scene, not a model output</div>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="VisionBench home">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 11V6a3 3 0 0 1 3-3h5M21 3h5a3 3 0 0 1 3 3v5M29 21v5a3 3 0 0 1-3 3h-5M11 29H6a3 3 0 0 1-3-3v-5" fill="none" stroke="#5ef0d4" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="16" r="3.2" fill="#5ef0d4"/></svg>
+      <span>VisionBench</span><em>py</em>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#pixels" data-nav>See</a><a href="#features" data-nav>Filter</a><a href="#detect" data-nav>Detect</a><a href="#hardware" data-nav>Hardware</a><a href="#lab" data-nav>Lab</a>
+    </nav>
+    <div class="status" id="status" title="Currently loaded model"><i></i><span id="status-text">connecting…</span></div>
+  </header>
+
+  <main>
+    <section class="step hero" id="top" data-phase="0">
+      <div class="card hero-card reveal">
+        <p class="kicker"><span></span>VISIONBENCH · PYTHON EDITION</p>
+        <h1>Computer vision that runs at your device's <em>maximum</em>.</h1>
+        <p class="lead">VisionBench senses your CPU, GPU and memory, loads the largest object-detection model your machine can run at a usable speed, and shows you every millisecond. It all runs locally, in Python.</p>
+        <div class="cta">
+          <a class="btn primary" href="#tune" id="cta-tune">Auto-tune my device <svg viewBox="0 0 20 20" width="16" height="16"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn ghost" href="#lab">Open the lab</a>
+        </div>
+        <ul class="chips" aria-label="Highlights">
+          <li><b>6</b> models, <b>0.9 M → 99 M</b> parameters</li>
+          <li>CPU · CUDA · DirectML · CoreML · OpenVINO</li>
+          <li>Private: images never leave your computer</li>
+        </ul>
+      </div>
+      <a class="scroll-hint" href="#pixels" aria-label="Scroll to the next section"><span></span>scroll</a>
+    </section>
+
+    <section class="step" id="pixels" data-phase="1">
+      <div class="card reveal">
+        <p class="kicker"><span></span>01 · PIXELS</p>
+        <h2>A camera sees numbers, not objects.</h2>
+        <p>A lens projects the 3D world onto a flat grid of pixels. The room that just collapsed was flattened through a real pinhole-camera projection onto <b>96 × 54</b> pixels. Depth is gone; only colour per cell remains. That grid is all a detector ever gets.</p>
+        <p class="note">The scene is procedurally generated. Colour and position come from the geometry, not from a neural network.</p>
+      </div>
+    </section>
+
+    <section class="step" id="features" data-phase="2">
+      <div class="card reveal">
+        <p class="kicker"><span></span>02 · FILTERS</p>
+        <h2>Filters slide, features appear.</h2>
+        <p>A small <b>3 × 3 kernel</b> (amber) slides across the pixels. Each position writes one value into the next layer, which is how convolutional networks turn pixels into edges, then shapes, then parts.</p>
+        <p class="note">Here the layers are simple Sobel edges followed by max-pooling, computed live from the illustrated image. Real detectors learn thousands of filters; the model in the lab is far richer than this sketch.</p>
+      </div>
+    </section>
+
+    <section class="step" id="detect" data-phase="3">
+      <div class="card reveal">
+        <p class="kicker"><span></span>03 · DETECTION</p>
+        <h2>Boxes come out the other end.</h2>
+        <p>A detection head turns the final feature maps into <b>boxes, classes and confidence scores</b>. The models here know the 80 COCO categories: people, vehicles, animals, and everyday objects like bottles, cups, books and chairs.</p>
+        <p class="note">These boxes are drawn to explain the idea. Open the lab to see the real ones produced by your model, with real scores.</p>
+      </div>
+    </section>
+
+    <section class="step" id="hardware" data-phase="4">
+      <div class="card reveal">
+        <p class="kicker"><span></span>04 · MAX PARAMETERS, ANY DEVICE</p>
+        <h2>Bigger models see more. Your device decides how big.</h2>
+        <p>These six towers are real detectors, from <b>0.9 million</b> to <b>99 million</b> parameters (height follows the published parameter count). A bigger model is usually more accurate and always slower.</p>
+        <p>VisionBench senses your CPU, GPU and memory, measures how fast <i>your</i> machine runs a calibration model, and picks the tallest tower that still meets your speed target. Nothing is assumed: the choice is verified with real timings.</p>
+        <div class="cta"><a class="btn primary" href="#tune">See my device</a></div>
+      </div>
+    </section>
+
+    <section class="hw-section" id="tune">
+      <div class="card hw reveal">
+        <p class="kicker"><span></span>YOUR DEVICE</p>
+        <h2>Measure this machine, then pick the biggest model that fits.</h2>
+        <div class="hw-grid">
+          <div class="hw-col">
+            <div class="device" id="device"><p class="muted">Sensing hardware…</p></div>
+            <div class="tune">
+              <div class="modes" id="modes" role="radiogroup" aria-label="Auto-tune mode"></div>
+              <button class="btn primary big" id="tune-btn"><span class="spin"></span><b>Auto-tune this device</b></button>
+              <div class="progress" id="tune-progress" hidden><span></span></div>
+              <pre class="log" id="tune-log" aria-live="polite" hidden></pre>
+              <p class="note" id="tune-note"></p>
+              <p class="note">For the most accurate result, close other heavy apps while tuning: it measures real speed, and anything else using the CPU or GPU makes your machine look slower.</p>
+            </div>
+          </div>
+          <div class="hw-col">
+            <table class="ladder" id="ladder"><caption>The model ladder (published figures by the YOLOX authors)</caption>
+              <thead><tr><th>Model</th><th>Params</th><th>GFLOPs</th><th>mAP*</th><th>On this device</th><th></th></tr></thead>
+              <tbody></tbody></table>
+            <p class="note">*COCO val2017 mAP 0.5:0.95 as published by the YOLOX authors, not measured here. “On this device” latency is measured by your own auto-tune run. Models download on first use, only the ones needed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lab" id="lab">
+      <div class="lab-head reveal">
+        <p class="kicker"><span></span>THE LAB · REAL INFERENCE</p>
+        <h2>See what your model sees.</h2>
+        <p class="lead">Everything below is real: your image goes to the Python process on this computer, the loaded model runs on your hardware, and timings are measured, not estimated.</p>
+      </div>
+      <div class="lab-panel card">
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" aria-selected="true" data-tab="live">Live</button>
+          <button role="tab" aria-selected="false" data-tab="bench">Benchmark</button>
+          <button role="tab" aria-selected="false" data-tab="stress">Stress test</button>
+          <button role="tab" aria-selected="false" data-tab="battle" id="tab-battle" hidden>Model battle</button>
+        </div>
+        <div class="lab-body">
+          <div class="stage-wrap">
+            <div class="stage" id="stage-box" data-empty="true">
+              <canvas id="view" width="16" height="9"></canvas>
+              <div class="empty" id="empty">
+                <svg viewBox="0 0 48 48" width="44" height="44"><rect x="6" y="10" width="36" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="20" r="3" fill="currentColor"/><path d="M8 36l11-10 8 7 6-5 9 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                <p>Drop an image or video here</p>
+                <div class="row"><button class="btn ghost" id="pick">Choose file</button><button class="btn ghost" id="cam-btn">Use webcam</button></div>
+              </div>
+              <div class="hud" id="hud" hidden><span id="hud-model"></span><span id="hud-fps"></span></div>
+              <button class="stage-play" id="play" hidden aria-label="Play or pause">⏸</button>
+            </div>
+            <video id="vid" playsinline muted hidden></video>
+            <input type="file" id="file" accept="image/*,video/*" hidden>
+            <div class="toolbar">
+              <button class="btn ghost sm" id="pick2">Open media</button>
+              <button class="btn ghost sm" id="cam-btn2">Webcam</button>
+              <select id="cam-sel" class="sm" hidden aria-label="Camera"></select>
+              <select id="cam-res" class="sm" aria-label="Camera resolution"><option value="max">Max resolution</option><option value="1080">1080p</option><option value="720" selected>720p</option><option value="480">480p</option></select>
+              <label class="check"><input type="checkbox" id="mirror"> Mirror</label>
+              <button class="btn ghost sm" id="shot" disabled>Save screenshot</button>
+              <button class="btn ghost sm" id="clear" disabled>Clear</button>
+            </div>
+          </div>
+
+          <aside class="side">
+            <div class="pane" data-pane="live">
+              <label class="field">Confidence threshold <output id="conf-out">0.30</output><input type="range" id="conf" min="0.05" max="0.95" step="0.01" value="0.30"></label>
+              <label class="field">Frame size sent to Python
+                <select id="send"><option value="1280">Up to 1280 px (live default)</option><option value="native">Native (full resolution)</option><option value="640">640 px (fastest)</option></select></label>
+              <label class="field">Filter classes<input type="text" id="cls" placeholder="e.g. person, bottle"></label>
+              <div class="metrics">
+                <div><span>Model time</span><b id="m-lat">—</b></div>
+                <div><span>Round trip</span><b id="m-rt">—</b></div>
+                <div><span>Throughput</span><b id="m-fps">—</b></div>
+                <div><span>Detections</span><b id="m-cnt">—</b></div>
+              </div>
+              <p class="note" id="speed-tip" hidden></p>
+              <ul class="dets" id="dets"></ul>
+              <p class="note">The model recognises 80 COCO categories. Objects outside them (and small or unusual ones) may not be found; lower the threshold to see weaker guesses.</p>
+            </div>
+
+            <div class="pane" data-pane="bench" hidden>
+              <h3>Repeatable benchmark</h3>
+              <p class="note">Runs the current still image through the model repeatedly: 2 warm-up passes (discarded), then N measured passes, with timings split into preprocess, inference and postprocess.</p>
+              <label class="field">Measured passes <output id="runs-out">12</output><input type="range" id="runs" min="3" max="60" step="1" value="12"></label>
+              <button class="btn primary" id="bench-run" disabled>Run benchmark</button>
+              <div class="metrics" id="bench-res" hidden>
+                <div><span>Mean</span><b id="b-mean"></b></div><div><span>Median</span><b id="b-med"></b></div>
+                <div><span>P95</span><b id="b-p95"></b></div><div><span>Throughput</span><b id="b-fps"></b></div>
+              </div>
+              <div class="bars" id="bench-bars" hidden></div>
+              <button class="link" id="bench-export" hidden>Export measurements (JSON)</button>
+              <p class="note">Accuracy, recall and mAP are not shown: they need ground-truth annotations for your images.</p>
+            </div>
+
+            <div class="pane" data-pane="stress" hidden>
+              <h3>Stress the signal</h3>
+              <p class="note">Degrades your image in a reproducible way, then runs the model on both versions.</p>
+              <label class="field">Perturbation<select id="stress-kind"></select></label>
+              <p class="note" id="stress-note"></p>
+              <label class="field">Intensity <output id="stress-out">1.00</output><input type="range" id="stress-int" min="0.5" max="1.5" step="0.05" value="1"></label>
+              <button class="btn primary" id="stress-run" disabled>Compare before / after</button>
+              <div class="metrics" id="stress-res" hidden>
+                <div><span>Detections</span><b id="s-cnt"></b></div><div><span>Mean confidence</span><b id="s-conf"></b></div>
+                <div><span>Latency</span><b id="s-lat"></b></div><div><span>Seed</span><b>42</b></div>
+              </div>
+              <button class="link" id="stress-export" hidden>Export settings and results (JSON)</button>
+              <p class="note">No accuracy figure: there are no ground-truth labels. The comparison shows how predictions and confidence move.</p>
+            </div>
+
+            <div class="pane" data-pane="battle" hidden>
+              <h3>Same frame, two models</h3>
+              <p class="note">Sends this one frame to Google Gemini <b>only when you press the button</b>, then compares it with your local detector. Needs a GEMINI_API_KEY you set yourself; quota or billing may apply. Unverified in this build.</p>
+              <label class="field">Objects to look for (comma-separated, blank = describe everything)<input type="text" id="targets" placeholder="bottle, book, printer"></label>
+              <button class="btn primary" id="battle-run" disabled>Run battle</button>
+              <div id="battle-out"></div>
+            </div>
+          </aside>
+        </div>
+        <p class="err" id="err" role="alert" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p><b>VisionBench</b> · Python edition. Detector: YOLOX (Apache-2.0) via ONNX Runtime. Latency is measured on your device; parameter, GFLOPs and mAP figures are published by the model authors. 3D scenes are illustrations.</p>
+  </footer>
+
+  <script src="scene.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
